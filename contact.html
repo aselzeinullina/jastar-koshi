@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жастар көші — Байланыс</title>
+  <meta name="description" content="Кері байланыс формасы және «Сіз басқа өңірге көшуді жоспарлайсыз ба?» анонимді сауалнамасы.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4a259' font-family='Arial' font-weight='bold'%3EЖК%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" translate="no"><span class="logo-mark" aria-hidden="true">ЖК</span>Жастар көші</a>
+      <button class="burger" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Негізгі мәзір">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="about.html">Талдау</a></li>
+          <li><a href="data.html">Деректер</a></li>
+          <li><a href="gallery.html">Медиа</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Байланыс</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Байланыс</h1>
+        <p>Пікіріңізді жазыңыз және жастардың көші-қоны туралы анонимді сауалнамаға қатысыңыз.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid grid-2" style="align-items:start">
+        <!-- ===== Форма обратной связи (без отправки на сервер) ===== -->
+        <div class="card reveal">
+          <h2>Кері байланыс</h2>
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="c-name">Атыңыз</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required>
+              <span class="error" id="e-name"></span>
+            </div>
+            <div class="field">
+              <label for="c-email">Электрондық пошта</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" spellcheck="false" inputmode="email" required>
+              <span class="error" id="e-email"></span>
+            </div>
+            <div class="field">
+              <label for="c-topic">Тақырып</label>
+              <select id="c-topic" name="topic">
+                <option>Зерттеу туралы сұрақ</option>
+                <option>Деректер бойынша ескерту</option>
+                <option>Ұсыныс немесе пікір</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-msg">Хабарлама</label>
+              <textarea id="c-msg" name="message" required></textarea>
+              <span class="error" id="e-msg"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Хабарлама жіберу</button>
+            <div class="success" id="c-success" role="status">Хабарламаңыз қабылданды. Рақмет!</div>
+          </form>
+        </div>
+
+        <!-- ===== Анонимный опрос + диаграмма (localStorage) ===== -->
+        <div class="card reveal">
+          <h2>Сауалнама</h2>
+          <form id="poll-form">
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend style="font-weight:600;color:var(--navy);margin-bottom:12px">Сіз басқа өңірге көшуді жоспарлайсыз ба?</legend>
+              <div class="poll-options">
+                <label><input type="radio" name="vote" value="study" required> Иә, оқу үшін</label>
+                <label><input type="radio" name="vote" value="work"> Иә, жұмыс үшін</label>
+                <label><input type="radio" name="vote" value="stay"> Жоқ, өз өңірімде қаламын</label>
+                <label><input type="radio" name="vote" value="unsure"> Әлі шешкен жоқпын</label>
+              </div>
+            </fieldset>
+            <button class="btn btn-teal" type="submit" id="poll-submit">Дауыс беру</button>
+          </form>
+          <h3 style="margin-top:28px">Нәтижелер <span class="small muted" id="poll-total"></span></h3>
+          <div class="poll-results" id="poll-results"></div>
+          <p class="small muted" style="margin-top:16px">Сауалнама анонимді: нәтижелер тек сіздің браузеріңізде (localStorage) сақталады.</p>
+          <button class="btn btn-outline btn-sm" type="button" id="poll-reset">Нәтижелерді тазарту</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* ===== 1. Форма обратной связи: проверка полей и сообщение ===== */
+      const form = document.getElementById("contact-form");
+      const success = document.getElementById("c-success");
+
+      function setError(input, errId, text) {
+        document.getElementById(errId).textContent = text;
+        input.setAttribute("aria-invalid", text ? "true" : "false");
+        return !text;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault(); // данные никуда не отправляются
+        const name = form.elements["name"], email = form.elements["email"], msg = form.elements["message"];
+        const ok = [
+          setError(name, "e-name", name.value.trim().length < 2 ? "Атыңызды жазыңыз (кемінде 2 әріп)." : ""),
+          setError(email, "e-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? "" : "Дұрыс электрондық пошта енгізіңіз."),
+          setError(msg, "e-msg", msg.value.trim().length < 10 ? "Хабарлама кемінде 10 таңбадан тұруы керек." : ""),
+        ].every(Boolean);
+        if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); success.classList.remove("show"); return; }
+        form.reset();
+        success.classList.add("show");
+        setTimeout(() => success.classList.remove("show"), 6000);
+      });
+
+      /* ===== 2. Опрос: голоса хранятся в localStorage ===== */
+      const POLL_KEY = "jk-poll";
+      const VOTED_KEY = "jk-poll-voted";
+      const OPTIONS = { study: "Иә, оқу үшін", work: "Иә, жұмыс үшін", stay: "Жоқ, өз өңірімде қаламын", unsure: "Әлі шешкен жоқпын" };
+      const pollForm = document.getElementById("poll-form");
+      const results = document.getElementById("poll-results");
+
+      const read = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch (e) { return def; } };
+      const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ничего */ } };
+
+      // Простая диаграмма из полос (CSS), ширина = доля голосов
+      function renderPoll() {
+        const votes = read(POLL_KEY, { study: 0, work: 0, stay: 0, unsure: 0 });
+        const total = Object.values(votes).reduce((a, b) => a + b, 0);
+        document.getElementById("poll-total").textContent = `(барлығы: ${total})`;
+        results.innerHTML = Object.keys(OPTIONS).map((k) => {
+          const pct = total ? Math.round((votes[k] || 0) / total * 100) : 0;
+          return `<div class="poll-row"><div class="poll-label"><span>${OPTIONS[k]}</span><b>${pct}% (${votes[k] || 0})</b></div>
+            <div class="bar" role="img" aria-label="${OPTIONS[k]}: ${pct}%"><i style="width:${pct}%"></i></div></div>`;
+        }).join("");
+        const voted = read(VOTED_KEY, false);
+        document.getElementById("poll-submit").disabled = voted;
+        document.getElementById("poll-submit").textContent = voted ? "Сіз дауыс бердіңіз" : "Дауыс беру";
+      }
+
+      pollForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const choice = pollForm.vote.value;
+        if (!choice || read(VOTED_KEY, false)) return;
+        const votes = read(POLL_KEY, { study: 0, work: 0, stay: 0, unsure: 0 });
+        votes[choice] = (votes[choice] || 0) + 1;
+        write(POLL_KEY, votes);
+        write(VOTED_KEY, true); // один голос с одного браузера
+        renderPoll();
+      });
+
+      document.getElementById("poll-reset").addEventListener("click", () => {
+        if (!confirm("Сауалнама нәтижелерін тазартасыз ба?")) return;
+        try { localStorage.removeItem(POLL_KEY); localStorage.removeItem(VOTED_KEY); } catch (e) { /* ничего */ }
+        pollForm.reset();
+        renderPoll();
+      });
+
+      renderPoll();
+    });
+  </script>
+  <script src="js/music.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

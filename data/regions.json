@@ -1,0 +1,32 @@
+{
+  "note": "Ресми статистика. Жалақы — ҚР Ұлттық статистика бюросы, 2026 ж. II тоқсан; ЖОО және студенттер саны — ҰСБ, 2024–2025 оқу жылының басы; көші-қон сальдосы — ҰСБ, 2024 ж. өңіраралық көші-қон; 1 бөлмелі пәтерді жалдау — krisha.kz медианасы, 2026 ж. қаңтар (Қонаев пен Жезқазған бойынша дерек жоқ).",
+  "sources": [
+    { "title": "Среднемесячная заработная плата по регионам, II квартал 2026 (БНС АСПиР РК, через finratings.kz)", "url": "https://finratings.kz/data/salary/average/" },
+    { "title": "Высшее образование в Республике Казахстан, на начало 2024–2025 уч. года (БНС)", "url": "https://stat.gov.kz/ru/industries/social-statistics/stat-edu-science-inno/publications/196856/" },
+    { "title": "Миграция населения Республики Казахстан, 2024 г. — межрегиональная миграция (БНС)", "url": "https://stat.gov.kz/ru/industries/social-statistics/demography/publications/281543/" },
+    { "title": "Что с ценами на аренду в Казахстане — январь 2026 (krisha.kz, медиана)", "url": "https://krisha.kz/content/news/2026/2026-chto-s-cenami-na-arendu-v-kazahstane-yanvar-2026" }
+  ],
+  "national": { "salary": 486388, "universities": 113, "students": 624.5, "saldoTotal2024": 16550 },
+  "regions": [
+    { "id": "astana", "name": "Астана қаласы", "center": "Астана", "lat": 51.17, "lon": 71.43, "salary": 647920, "students": 86.1, "universities": 14, "rent": 200000, "saldo": 73238 },
+    { "id": "almaty-city", "name": "Алматы қаласы", "center": "Алматы", "lat": 43.24, "lon": 76.89, "salary": 610371, "students": 202.0, "universities": 37, "rent": 220000, "saldo": 36061 },
+    { "id": "shymkent", "name": "Шымкент қаласы", "center": "Шымкент", "lat": 42.32, "lon": 69.59, "salary": 377710, "students": 83.6, "universities": 9, "rent": 150000, "saldo": 9361 },
+    { "id": "abai", "name": "Абай облысы", "center": "Семей", "lat": 50.41, "lon": 80.23, "salary": 422043, "students": 19.0, "universities": 3, "rent": 130000, "saldo": -8352 },
+    { "id": "akmola", "name": "Ақмола облысы", "center": "Көкшетау", "lat": 53.28, "lon": 69.39, "salary": 406085, "students": 11.7, "universities": 4, "rent": 150000, "saldo": -4150 },
+    { "id": "aktobe", "name": "Ақтөбе облысы", "center": "Ақтөбе", "lat": 50.28, "lon": 57.17, "salary": 440520, "students": 24.5, "universities": 6, "rent": 140000, "saldo": -2593 },
+    { "id": "almaty-region", "name": "Алматы облысы", "center": "Қонаев", "lat": 43.87, "lon": 77.07, "salary": 401457, "students": 8.5, "universities": 1, "rent": null, "saldo": 2639 },
+    { "id": "atyrau", "name": "Атырау облысы", "center": "Атырау", "lat": 47.10, "lon": 51.92, "salary": 631555, "students": 10.4, "universities": 2, "rent": 150000, "saldo": -5365 },
+    { "id": "west", "name": "Батыс Қазақстан облысы", "center": "Орал", "lat": 51.23, "lon": 51.37, "salary": 402028, "students": 25.1, "universities": 4, "rent": 120000, "saldo": -3152 },
+    { "id": "zhambyl", "name": "Жамбыл облысы", "center": "Тараз", "lat": 42.90, "lon": 71.37, "salary": 375456, "students": 18.3, "universities": 2, "rent": 85000, "saldo": -16675 },
+    { "id": "zhetisu", "name": "Жетісу облысы", "center": "Талдықорған", "lat": 45.02, "lon": 78.37, "salary": 377798, "students": 4.8, "universities": 1, "rent": 120000, "saldo": -10914 },
+    { "id": "karaganda", "name": "Қарағанды облысы", "center": "Қарағанды", "lat": 49.80, "lon": 73.10, "salary": 470390, "students": 39.9, "universities": 8, "rent": 145000, "saldo": -5696 },
+    { "id": "kostanay", "name": "Қостанай облысы", "center": "Қостанай", "lat": 53.21, "lon": 63.62, "salary": 412546, "students": 18.6, "universities": 6, "rent": 150000, "saldo": -5677 },
+    { "id": "kyzylorda", "name": "Қызылорда облысы", "center": "Қызылорда", "lat": 44.85, "lon": 65.51, "salary": 418672, "students": 16.5, "universities": 3, "rent": 100000, "saldo": -9898 },
+    { "id": "mangystau", "name": "Маңғыстау облысы", "center": "Ақтау", "lat": 43.65, "lon": 51.17, "salary": 673656, "students": 7.2, "universities": 1, "rent": 130000, "saldo": -1130 },
+    { "id": "pavlodar", "name": "Павлодар облысы", "center": "Павлодар", "lat": 52.29, "lon": 76.97, "salary": 450583, "students": 15.1, "universities": 4, "rent": 140000, "saldo": -5166 },
+    { "id": "north", "name": "Солтүстік Қазақстан облысы", "center": "Петропавл", "lat": 54.87, "lon": 69.15, "salary": 363123, "students": 6.2, "universities": 2, "rent": 130000, "saldo": -5254 },
+    { "id": "turkistan", "name": "Түркістан облысы", "center": "Түркістан", "lat": 43.30, "lon": 68.27, "salary": 370964, "students": 10.9, "universities": 2, "rent": 100000, "saldo": -31966 },
+    { "id": "ulytau", "name": "Ұлытау облысы", "center": "Жезқазған", "lat": 47.79, "lon": 67.71, "salary": 588691, "students": 1.4, "universities": 1, "rent": null, "saldo": -2516 },
+    { "id": "east", "name": "Шығыс Қазақстан облысы", "center": "Өскемен", "lat": 49.95, "lon": 82.61, "salary": 454226, "students": 14.6, "universities": 3, "rent": 147500, "saldo": -2795 }
+  ]
+}

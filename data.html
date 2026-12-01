@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жастар көші — Деректер</title>
+  <meta name="description" content="Қазақстанның 20 өңірі бойынша жалақы, жастар жұмыссыздығы, ЖОО саны, жалдау бағасы және көші-қон сальдосы. Көші-қон кеңесшісі.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4a259' font-family='Arial' font-weight='bold'%3EЖК%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" translate="no"><span class="logo-mark" aria-hidden="true">ЖК</span>Жастар көші</a>
+      <button class="burger" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Негізгі мәзір">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="about.html">Талдау</a></li>
+          <li><a href="data.html" class="active" aria-current="page">Деректер</a></li>
+          <li><a href="gallery.html">Медиа</a></li>
+          <li><a href="contact.html">Байланыс</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Деректер</h1>
+        <p>20 өңір бойынша негізгі көрсеткіштер, көші-қон сальдосының диаграммасы және жеке кеңес беретін AI-агент.</p>
+      </div>
+    </section>
+
+    <!-- ===================== AI-АГЕНТ ===================== -->
+    <section class="section" id="agent">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">AI-агент</span>
+          <h2>Көші-қон кеңесшісі</h2>
+          <p class="muted">Өңіріңізді, мақсатыңызды және не маңызды екенін таңдаңыз — агент өңірлерге салмақты рейтинг құрып, ТОП-3 нұсқаны түсіндіреді.</p>
+        </div>
+
+        <div class="agent">
+          <form class="card agent-form" id="agent-form">
+            <div class="field">
+              <label for="home">Сіздің өңіріңіз</label>
+              <select id="home" required></select>
+            </div>
+
+            <fieldset>
+              <legend>Мақсатыңыз</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="goal" value="study"><span>Оқу</span></label>
+                <label><input type="radio" name="goal" value="work" checked><span>Жұмыс</span></label>
+                <label><input type="radio" name="goal" value="both"><span>Екеуі де</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Басымдықтар (0 — маңызды емес, 10 — өте маңызды)</legend>
+              <div class="slider">
+                <div class="slider-top"><label for="w-salary">Жалақы</label><output for="w-salary">7</output></div>
+                <input type="range" id="w-salary" min="0" max="10" value="7">
+              </div>
+              <div class="slider">
+                <div class="slider-top"><label for="w-rent">Тұрғын үй бағасы (арзан болсын)</label><output for="w-rent">5</output></div>
+                <input type="range" id="w-rent" min="0" max="10" value="5">
+              </div>
+              <div class="slider">
+                <div class="slider-top"><label for="w-univ">ЖОО саны</label><output for="w-univ">4</output></div>
+                <input type="range" id="w-univ" min="0" max="10" value="4">
+              </div>
+              <div class="slider">
+                <div class="slider-top"><label for="w-home">Туған жерге жақындық</label><output for="w-home">3</output></div>
+                <input type="range" id="w-home" min="0" max="10" value="3">
+              </div>
+            </fieldset>
+
+            <button class="btn btn-primary" type="submit">Кеңес алу</button>
+            <p class="small muted" style="margin:0">Бұл ақпараттық көмек, кәсіби кеңесті алмастырмайды.</p>
+          </form>
+
+          <div class="agent-result" aria-live="polite">
+            <!-- Контекст: реальные показатели Казахстана из World Bank API -->
+            <div class="wb-box" id="wb-box">
+              <div class="wb-item"><span class="small muted">Жастар жұмыссыздығы, ҚР (15–24 жас)</span><b data-wb="youth">…</b><span class="small muted" data-wb-src="youth">Дүниежүзілік банктен жүктелуде</span></div>
+              <div class="wb-item"><span class="small muted">Қала халқының үлесі, ҚР</span><b data-wb="urban">…</b><span class="small muted" data-wb-src="urban">Дүниежүзілік банктен жүктелуде</span></div>
+            </div>
+            <div id="agent-output">
+              <div class="card">
+                <h3>Нәтиже осы жерде шығады</h3>
+                <p class="muted" style="margin:0">Сол жақтағы параметрлерді таңдап, «Кеңес алу» батырмасын басыңыз.</p>
+              </div>
+            </div>
+            <p class="note" style="margin-top:14px">Бұл ақпараттық көмек, кәсіби кеңесті алмастырмайды.</p>
+          </div>
+        </div>
+
+        <!-- Как работает агент — объяснение алгоритма (для защиты) -->
+        <details class="card how-it-works">
+          <summary>Агент қалай жұмыс істейді?</summary>
+          <ol>
+            <li><b>Деректерді жинайды.</b> 20 өңір бойынша ресми статистиканы (<code>data/regions.json</code>) және Дүниежүзілік банктің ашық API-інен ел бойынша жастар жұмыссыздығы мен қала халқының үлесін алады.</li>
+            <li><b>Көрсеткіштерді салыстырмалы түрге келтіреді.</b> Әр көрсеткіш 0-ден 1-ге дейінгі шкалаға ауыстырылады (min-max нормалау): ең жақсы мән — 1, ең нашары — 0. Жалдау бағасы үшін арзаны жақсы саналады.</li>
+            <li><b>Басымдықтарды ескереді.</b> Жүгірткілердегі салмақтар мақсатқа қарай түзетіледі: «оқу» кезінде ЖОО мен студенттер саны, «жұмыс» кезінде жалақы мен өңірдің тартымдылығы (көші-қон сальдосы) күшейтіледі.</li>
+            <li><b>Қашықтықты есептейді.</b> Туған өңірге дейінгі қашықтық гаверсинус формуласымен (жер шарындағы екі нүкте арасы) есептеледі.</li>
+            <li><b>Рейтинг пен түсіндірме құрады.</b> Салмақты қосынды 0–100 ұпайға айналады, ТОП-3 өңір таңдалады және әрқайсысына күшті жақтары мен ескеретін жайт мәтін түрінде жазылады. Туған өңір ТОП-3-ке кірсе, «қалу» нұсқасы ұсынылады.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== ДИНАМИЧЕСКАЯ ТАБЛИЦА ===================== -->
+    <section class="section section-alt" id="table">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Кесте</span>
+          <h2>Өңірлер бойынша көрсеткіштер</h2>
+          <p class="muted">Баған тақырыбын басып сұрыптаңыз. Жолдарды қосуға, өңдеуге және өшіруге болады — өзгерістер браузерде сақталады.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="sr-only" for="search">Өңірді іздеу</label>
+          <input type="search" id="search" placeholder="Мысалы: Қарағанды…" autocomplete="off" spellcheck="false">
+          <label class="sr-only" for="filter">Өңір түрі</label>
+          <select id="filter">
+            <option value="all">Барлық өңірлер</option>
+            <option value="donor">Донор өңірлер (сальдо −)</option>
+            <option value="recipient">Қабылдаушы өңірлер (сальдо +)</option>
+          </select>
+          <button class="btn btn-outline btn-sm" type="button" id="reset-data">Бастапқы деректерге қайтару</button>
+          <span class="small muted" id="row-count"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data" id="regions-table">
+            <caption class="sr-only">Қазақстан өңірлерінің көрсеткіштері</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Форма добавления новой строки -->
+        <form class="add-form" id="add-form">
+          <label>Өңір<input name="name" required placeholder="Жаңа өңір…" autocomplete="off"></label>
+          <label>Орталығы<input name="center" placeholder="Қала…" autocomplete="off"></label>
+          <label>Жалақы, ₸<input name="salary" type="number" min="0" required></label>
+          <label>Студенттер, мың<input name="students" type="number" min="0" step="0.1" required></label>
+          <label>ЖОО саны<input name="universities" type="number" min="0" required></label>
+          <label>Жалдау, ₸<input name="rent" type="number" min="0" placeholder="Бос қалуы мүмкін…" autocomplete="off"></label>
+          <label>Сальдо<input name="saldo" type="number" required></label>
+          <button class="btn btn-teal btn-sm" type="submit">+ Қосу</button>
+        </form>
+
+        <div class="note sources" style="margin-top:18px" id="data-note">
+          <b>Дереккөздер (ресми статистика):</b>
+          <ul>
+            <li>Орташа жалақы — ҚР Ұлттық статистика бюросы, 2026 ж. II тоқсан (<a href="https://finratings.kz/data/salary/average/" target="_blank" rel="noopener">finratings.kz</a> арқылы).</li>
+            <li>ЖОО және студенттер саны — ҰСБ, 2024–2025 оқу жылының басы (<a href="https://stat.gov.kz/ru/industries/social-statistics/stat-edu-science-inno/publications/196856/" target="_blank" rel="noopener">stat.gov.kz</a>).</li>
+            <li>Көші-қон сальдосы — ҰСБ, 2024 ж. өңіраралық көші-қон (<a href="https://stat.gov.kz/ru/industries/social-statistics/demography/publications/281543/" target="_blank" rel="noopener">stat.gov.kz</a>).</li>
+            <li>1 бөлмелі пәтерді жалдау — облыс орталықтары бойынша медиана, 2026 ж. қаңтар (<a href="https://krisha.kz/content/news/2026/2026-chto-s-cenami-na-arendu-v-kazahstane-yanvar-2026" target="_blank" rel="noopener">krisha.kz</a>); Қонаев пен Жезқазған бойынша дерек жоқ (—).</li>
+          </ul>
+          Өңірлік жастар жұмыссыздығын ҰСБ жарияламайды, сондықтан ол тек ел бойынша (Дүниежүзілік банк) көрсетілген.
+        </div>
+
+        <!-- Столбчатая диаграмма по сальдо (Chart.js) -->
+        <h3 style="margin-top:40px">Көші-қон сальдосы, адам</h3>
+        <div class="legend-inline"><span style="--c:#1a8f4c">Қабылдаушы (+)</span><span style="--c:#c8372d">Донор (−)</span></div>
+        <div class="chart-box"><canvas id="saldo-chart" aria-label="Өңірлер бойынша көші-қон сальдосының диаграммасы" role="img"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart.js через CDN (фиксированная версия) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
